@@ -27,3 +27,8 @@
     <button type="submit">ENVIAR</button>
 
 </form>
+
+<div *ngIf="apiResponse">
+  <h3>Respuesta de la API:</h3>
+  <pre>{{ apiResponse | json }}</pre>
+</div>

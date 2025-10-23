@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TestService } from '../../services/test.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-test',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, MatSnackBarModule],
   templateUrl: './test.component.html',
   styleUrl: './test.component.scss'
 })
@@ -19,11 +20,13 @@ export class TestComponent {
   name: string = '';
   description: string = '';
   formSubmitted: boolean = false;
+  apiResponse: any;
 
   constructor(private testService: TestService) {}
 
   ComponentRequest(form: any) {
     this.formSubmitted = true;
+
     if (form.valid) {
       //Creamos un JSON con los valores del formulario
       const jsonData = {
@@ -35,7 +38,7 @@ export class TestComponent {
       this.testService.ServiceRequest(jsonData).subscribe({
         next: (result) => {
            console.log('Resultado:', result);
-           
+           this.apiResponse = result;
 
         }, error: (err) => {
           console.error('Error API:', err);
