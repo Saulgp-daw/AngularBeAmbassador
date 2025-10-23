@@ -1,5 +1,5 @@
 <h2>Formulario</h2>
-<form (ngSubmit)="onSubmit(form)" #form="ngForm" novalidate>
+<form (ngSubmit)="ComponentRequest(form)" #form="ngForm" novalidate>
     <!-- Campo de Name -->
     <div>
         <label for="name">Name: </label>
@@ -22,7 +22,6 @@
     </div>
 
     <br />
-    <div>{{ formSubmitted }}</div>
 
     <!-- Botón Enviar -->
     <button type="submit">ENVIAR</button>
