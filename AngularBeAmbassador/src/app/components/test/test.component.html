@@ -1,0 +1,30 @@
+<h2>Formulario</h2>
+<form (ngSubmit)="onSubmit(form)" #form="ngForm" novalidate>
+    <!-- Campo de Name -->
+    <div>
+        <label for="name">Name: </label>
+        <input type="text" name="name" id="name" [(ngModel)]="name" #nameInput="ngModel" required />
+        <!-- En caso de estar vacío -->
+        <div *ngIf="nameInput.invalid && formSubmitted">
+            <small style="color:red;">El nombre es obligatorio.</small>
+        </div>
+    </div>
+    <br />
+
+    <!-- Campo de Description -->
+    <div>
+        <label for="description">Description:</label>
+        <input type="text" id="description" name="description" [(ngModel)]="description" #descInput="ngModel" required />
+        <!-- En caso de estarc vacío -->
+        <div *ngIf="descInput.invalid && formSubmitted">
+            <small style="color:red;">La descripción es obligatoria.</small>
+        </div>
+    </div>
+
+    <br />
+    <div>{{ formSubmitted }}</div>
+
+    <!-- Botón Enviar -->
+    <button type="submit">ENVIAR</button>
+
+</form>
