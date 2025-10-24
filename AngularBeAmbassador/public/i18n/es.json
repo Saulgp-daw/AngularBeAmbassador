@@ -1,0 +1,12 @@
+{
+    "form": "Formulario",
+    "name": "Nombre",
+    "description": "Descripción",
+    "name-mandatory": "Rellenar el campo 'nombre' es obligatorio",
+    "description-mandatory": "Rellenar el campo 'descripción' es obligatorio",
+    "send": "ENVIAR",
+    "api-response": "Respuesta de la API:",
+    "snack-success": "Tu formulario ha sido enviado con éxito",
+    "snack-failure": "Ha habido un error a la hora de enviar los datos a la API",
+    "close": "Cerrar"
+}

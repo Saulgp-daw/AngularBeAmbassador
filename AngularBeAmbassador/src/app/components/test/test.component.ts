@@ -3,11 +3,12 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TestService } from '../../services/test.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-test',
   standalone: true,
-  imports: [FormsModule, CommonModule, MatSnackBarModule],
+  imports: [FormsModule, CommonModule, MatSnackBarModule, TranslocoPipe],
   templateUrl: './test.component.html',
   styleUrl: './test.component.scss'
 })
@@ -23,7 +24,7 @@ export class TestComponent {
   showDescription: boolean = false;
   apiResponse: any;
 
-  constructor(private testService: TestService, private snackBar: MatSnackBar) { }
+  constructor(private testService: TestService, private snackBar: MatSnackBar, private translocoService: TranslocoService) { }
 
   ComponentRequest(form: any) {
     this.formSubmitted = true;
@@ -41,11 +42,11 @@ export class TestComponent {
           console.log('Resultado:', result);
           this.apiResponse = result;
           // Enviamos la información al snackbar
-          this.showSnackBar('Tu formulario ha sido enviado con éxito');
+          this.showSnackBar('snack-success', 'send');
 
         }, error: (err) => {
           console.error('Error API:', err);
-          this.showSnackBar('Ha habido un error a la hora de enviar los datos a la API');
+          this.showSnackBar('snack-failure', 'send');
         }
       });
 
@@ -55,11 +56,20 @@ export class TestComponent {
   }
 
   // Método para mostrar el snackbar y sus ajustes
-  private showSnackBar(message: string) {
-    this.snackBar.open(message, 'Cerrar', {
+  private showSnackBar(messageKey: string, actionKey: string = 'close') {
+
+    const message = this.translocoService.translate(messageKey);
+    const action = this.translocoService.translate(actionKey);
+
+    this.snackBar.open(message, action, {
       duration: 3000,
-      horizontalPosition: 'right', 
+      horizontalPosition: 'right',
       verticalPosition: 'top'
     });
   }
+
+  switchLang(lang: string) {
+    this.translocoService.setActiveLang(lang);
+  }
+
 }
