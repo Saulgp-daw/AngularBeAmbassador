@@ -1,42 +1,45 @@
-<h2>Formulario</h2>
-<form (ngSubmit)="ComponentRequest(form)" #form="ngForm" novalidate>
-    <!-- Campo de Name -->
-    <div>
-        <label for="name">Name: </label>
-        <input type="text" name="name" id="name" [(ngModel)]="name" #nameInput="ngModel" required />
-        <!-- En caso de estar vacío -->
-        <div *ngIf="nameInput.invalid && formSubmitted">
-            <small style="color:red;">El nombre es obligatorio.</small>
+<div class="wrapper">
+
+    <form class="testForm" (ngSubmit)="ComponentRequest(form)" #form="ngForm" novalidate>
+        <h2 style="text-align: center;">Formulario</h2>
+        <!-- Campo de Name -->
+        <div>
+            <label for="name">Name: </label>
+            <input type="text" name="name" id="name" [(ngModel)]="name" #nameInput="ngModel" required />
+            <!-- En caso de estar vacío -->
+            <div *ngIf="nameInput.invalid && formSubmitted">
+                <small style="color:red;">El nombre es obligatorio.</small>
+            </div>
         </div>
-    </div>
-    <br />
+        <br />
 
-    <!-- Campo de Description -->
-    <div class="description">
-        <label for="description">Description:</label>
-        <input [type]="showDescription ? 'text' : 'password'" id="description" name="description"
-            [(ngModel)]="description" #descInput="ngModel" required />
+        <!-- Campo de Description -->
+        <div class="description">
+            <label for="description">Description:</label>
+            <input [type]="showDescription ? 'text' : 'password'" id="description" name="description"
+                [(ngModel)]="description" #descInput="ngModel" required />
 
-        <!--- Hacemos uso de los iconos gratuitos de font awesome para hacer los iconos -->
-        <button type="button" (click)="showDescription = !showDescription">
-            <i *ngIf="showDescription" class="fa-solid fa-eye-slash"></i>
-            <i *ngIf="!showDescription" class="fa-solid fa-eye"></i>
-        </button>
+            <!--- Hacemos uso de los iconos gratuitos de font awesome para hacer los iconos -->
+            <button type="button" (click)="showDescription = !showDescription">
+                <i *ngIf="showDescription" class="fa-solid fa-eye-slash"></i>
+                <i *ngIf="!showDescription" class="fa-solid fa-eye"></i>
+            </button>
 
-        <!-- En caso de estar vacío -->
-        <div *ngIf="descInput.invalid && formSubmitted">
-            <small style="color:red;">La descripción es obligatoria.</small>
+            <!-- En caso de estar vacío -->
+            <div *ngIf="descInput.invalid && formSubmitted">
+                <small style="color:red;">La descripción es obligatoria.</small>
+            </div>
         </div>
+
+        <br />
+
+        <!-- Botón Enviar -->
+        <button type="submit">ENVIAR</button>
+
+    </form>
+
+    <div *ngIf="apiResponse">
+        <h3>Respuesta de la API:</h3>
+        <pre class="api-response">{{ apiResponse | json }}</pre>
     </div>
-
-    <br />
-
-    <!-- Botón Enviar -->
-    <button type="submit">ENVIAR</button>
-
-</form>
-
-<div *ngIf="apiResponse">
-    <h3>Respuesta de la API:</h3>
-    <pre>{{ apiResponse | json }}</pre>
 </div>

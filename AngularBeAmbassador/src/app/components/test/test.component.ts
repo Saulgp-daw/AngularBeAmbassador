@@ -42,7 +42,7 @@ export class TestComponent {
           this.apiResponse = result;
           // Enviamos la información al snackbar
           this.showSnackBar('Tu formulario ha sido enviado con éxito');
-          
+
         }, error: (err) => {
           console.error('Error API:', err);
           this.showSnackBar('Ha habido un error a la hora de enviar los datos a la API');
