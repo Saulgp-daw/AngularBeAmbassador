@@ -14,7 +14,11 @@ export class TestService {
 
   constructor(private http: HttpClient) { }
 
-  // Recibe un JSON y lo envía a la API
+  /**
+   * Recibe un JSON y lo envía a la API
+   * @param data el objeto JSON recibido
+   * @returns el JSON de respuesta del servidor
+   */
   ServiceRequest(data: any): Observable<any> {
 
     const apiKey = uuidv4(); 

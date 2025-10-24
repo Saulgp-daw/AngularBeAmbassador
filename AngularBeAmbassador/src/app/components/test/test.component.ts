@@ -26,6 +26,10 @@ export class TestComponent {
 
   constructor(private testService: TestService, private snackBar: MatSnackBar, private translocoService: TranslocoService) { }
 
+  /**
+   * Enviamos los datos que el usuario ha introducido en formato JSON para enviarlos a la API de BeAmbassador
+   * @param form Formulario de angular con validaciones
+   */
   ComponentRequest(form: any) {
     this.formSubmitted = true;
 
@@ -56,8 +60,13 @@ export class TestComponent {
   }
 
   // Método para mostrar el snackbar y sus ajustes
+  /**
+   * Llamamos al servicio de transloco para que reciba la clave que representaría en
+   * el JSON y devuelva el idioma correspondiente
+   * @param messageKey mensaje a mostrar
+   * @param actionKey clave que debe encontrar en el JSON
+   */
   private showSnackBar(messageKey: string, actionKey: string = 'close') {
-
     const message = this.translocoService.translate(messageKey);
     const action = this.translocoService.translate(actionKey);
 
@@ -68,6 +77,10 @@ export class TestComponent {
     });
   }
 
+  /**
+   * Los botones de EN y ES llamarán a esta función que cambiará el idioma del JSON de transloco
+   * @param lang Código de idioma ('es' | 'en')
+   */
   switchLang(lang: string) {
     this.translocoService.setActiveLang(lang);
   }

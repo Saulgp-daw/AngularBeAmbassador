@@ -18,9 +18,19 @@
         background-color: antiquewhite;
         padding: 10px;
         border-radius: 10px;
-        width: 100%; 
-        max-width: 600px; 
+        width: 100%;
+        max-width: 600px;
         overflow-x: auto;
+    }
+}
+
+.lang-buttons {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+    button {
+        cursor: pointer;
     }
 }
 

@@ -39,6 +39,7 @@
 
     </form>
 
+    <!--- Texto pre formateado para mostrar la respuesta del JSON tal cual llega del servidor-->
     <div class="api-response" *ngIf="apiResponse">
         <h3>{{ 'api-response' | transloco }}</h3>
         <pre>{{ apiResponse | json }}</pre>
@@ -48,7 +49,8 @@
 
 </div>
 
-    <div class="lang-buttons" style="position: absolute; top: 0px; left: 0px">
-        <button type="button" (click)="switchLang('es')">ES</button>
-        <button type="button" (click)="switchLang('en')">EN</button>
-    </div>
+<!-- Botones de Transloco -->
+<div class="lang-buttons">
+    <button type="button" (click)="switchLang('es')">ES</button>
+    <button type="button" (click)="switchLang('en')">EN</button>
+</div>
