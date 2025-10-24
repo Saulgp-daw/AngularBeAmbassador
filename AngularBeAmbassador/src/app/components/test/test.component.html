@@ -12,10 +12,18 @@
     <br />
 
     <!-- Campo de Description -->
-    <div>
+    <div class="description">
         <label for="description">Description:</label>
-        <input type="text" id="description" name="description" [(ngModel)]="description" #descInput="ngModel" required />
-        <!-- En caso de estarc vacío -->
+        <input [type]="showDescription ? 'text' : 'password'" id="description" name="description"
+            [(ngModel)]="description" #descInput="ngModel" required />
+
+        <!--- Hacemos uso de los iconos gratuitos de font awesome para hacer los iconos -->
+        <button type="button" (click)="showDescription = !showDescription">
+            <i *ngIf="showDescription" class="fa-solid fa-eye-slash"></i>
+            <i *ngIf="!showDescription" class="fa-solid fa-eye"></i>
+        </button>
+
+        <!-- En caso de estar vacío -->
         <div *ngIf="descInput.invalid && formSubmitted">
             <small style="color:red;">La descripción es obligatoria.</small>
         </div>
@@ -29,6 +37,6 @@
 </form>
 
 <div *ngIf="apiResponse">
-  <h3>Respuesta de la API:</h3>
-  <pre>{{ apiResponse | json }}</pre>
+    <h3>Respuesta de la API:</h3>
+    <pre>{{ apiResponse | json }}</pre>
 </div>

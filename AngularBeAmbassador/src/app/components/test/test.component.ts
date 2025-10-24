@@ -42,17 +42,15 @@ export class TestComponent {
           this.apiResponse = result;
           // Enviamos la información al snackbar
           this.showSnackBar('Tu formulario ha sido enviado con éxito');
-
+          
         }, error: (err) => {
           console.error('Error API:', err);
-          alert('Ocurrió un error al enviar los datos.');
+          this.showSnackBar('Ha habido un error a la hora de enviar los datos a la API');
         }
       });
 
       this.formSubmitted = false;
       form.resetForm();
-    } else {
-      this.showSnackBar('Por favor, completa todos los campos');
     }
   }
 
