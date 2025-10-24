@@ -46,11 +46,11 @@ export class TestComponent {
           console.log('Resultado:', result);
           this.apiResponse = result;
           // Enviamos la información al snackbar
-          this.showSnackBar('snack-success', 'send');
+          this.showSnackBar('snack-success', 'close');
 
         }, error: (err) => {
           console.error('Error API:', err);
-          this.showSnackBar('snack-failure', 'send');
+          this.showSnackBar('snack-failure', 'close');
         }
       });
 
