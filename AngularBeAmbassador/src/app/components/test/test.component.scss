@@ -3,6 +3,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 10px;
     padding: 2rem;
     height: 100vh;
     background: rgb(181, 205, 221);
@@ -13,10 +14,13 @@
         width: 300px;
     }
 
-    .api-response{
+    .api-response {
         background-color: antiquewhite;
         padding: 10px;
         border-radius: 10px;
+        width: 100%; 
+        max-width: 600px; 
+        overflow-x: auto;
     }
 }
 
@@ -35,4 +39,15 @@
         cursor: pointer;
         font-size: 14px;
     }
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        padding: 1rem;
+    }
+
+    .testForm {
+        width: 95%;
+    }
+
 }

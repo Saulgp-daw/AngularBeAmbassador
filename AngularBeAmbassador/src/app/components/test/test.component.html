@@ -38,8 +38,8 @@
 
     </form>
 
-    <div *ngIf="apiResponse">
+    <div class="api-response" *ngIf="apiResponse">
         <h3>Respuesta de la API:</h3>
-        <pre class="api-response">{{ apiResponse | json }}</pre>
+        <pre>{{ apiResponse | json }}</pre>
     </div>
 </div>
