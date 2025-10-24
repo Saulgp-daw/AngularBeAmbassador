@@ -1,0 +1,12 @@
+{
+    "form": "Form",
+    "name": "Name",
+    "description": "Description",
+    "name-mandatory": "Filling the 'name' field is mandatory",
+    "description-mandatory": "Filling the 'description' field is mandatory",
+    "send": "SEND",
+    "api-response": "Response from the API:",
+    "snack-success": "Your form submission has been succesfully sent",
+    "snack-failure": "There's been an error when sendind data to the API",
+    "close": "Close"
+}

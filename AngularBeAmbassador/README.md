@@ -1,59 +1,89 @@
-# AngularBeAmbassador
+# AngularBeAmbassador - Proyecto de prueba para nuevos desarrolladores
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.18.
+Este proyecto es un ejercicio para nuevos desarrolladores web, realizado con Angular 19 y Material.  
+Incluye un formulario en el componente `Test` que envía datos a la API de BeAmbassador y muestra la respuesta. Se ha incluído el archivo apirequest.json 
+con dicha respuesta junto a la carpeta del proyecto.
 
-## Development server
 
-To start a local development server, run:
+## Características
 
-```bash
+- Componente `Test` con formulario:
+  - Campos `name` y `description` (obligatorios)
+  - Validación de campos requeridos
+  - Campo `description` con toggle de visibilidad tipo contraseña
+- Llamada HTTP POST al endpoint `https://api.be-ambassador.com/api/developers/test`
+- Snackbar para notificaciones de éxito/error
+- Traducción dinámica Español/Inglés usando Transloco
+- Responsive para escritorio y móvil
+
+
+## Estructura del proyecto
+AngularBeAmbassador/
+├─ src/
+│ ├─ app/
+│ │ ├─ components/
+│ │ │ └─ test/
+│ │ │ ├─ test.component.ts # Componente con formulario y lógica
+│ │ │ ├─ test.component.html # Template del formulario y respuesta API
+│ │ │ └─ test.component.scss # Estilos SCSS
+│ │ ├─ services/
+│ │ │ └─ test.service.ts # Servicio para llamadas HTTP a la API
+│ │ └─ transloco/ # Traducciones
+│ │ ├─ es.json
+│ │ └─ en.json
+├─ apirequest.json # Respuesta de la API
+├─ angular.json
+├─ package.json
+└─ README.md
+
+
+---
+
+## Instalación y ejecución
+
+1. Clonar el repositorio:
+
+git clone https://github.com/Saulgp-daw/AngularBeAmbassador.git
+cd AngularBeAmbassador
+
+2. Instalar dependencias:
+npm install
+
+3. Levantar la aplicación:
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+4. Abrir en el navegador:
+http://localhost:4200
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+5. Uso del componente Test
+Rellenar los campos Name y Description.
+Pulsar ENVIAR.
 
-```bash
-ng generate component component-name
-```
+Si los campos están vacíos, aparecerán mensajes de validación.
+La API devolverá un JSON, que se mostrará debajo del formulario.
+Se mostrará un snackbar indicando éxito o error.
+Puedes cambiar el idioma pulsando los botones ES / EN.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+6. Traducción con Transloco
 
-```bash
-ng generate --help
-```
+Las traducciones se encuentran en:
+public/i18n/es.json
+public/i18n/en.json
+Ejemplo de clave usada para snackbar:
 
-## Building
+{
+  "snack-success": "Tu formulario ha sido enviado con éxito",
+  "snack-failure": "Ha habido un error a la hora de enviar los datos a la API",
+  "send": "ENVIAR",
+  "close": "Cerrar"
+}
 
-To build the project run:
+Notas adicionales:
+El campo description permite ocultar/mostrar el texto como contraseña.
+Se ha aplicado flexbox para centrar el formulario y hacer la interfaz responsive.
+Se ha hecho uso de ramas y commits frecuentes al subir a GitHub, incluyendo una rama principal para ahcer merge o pull request y la de desarrollo feature/test.
+La respuesta de la API se ha guardado manualmente en apirequest.json
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Autor
+Saúl González Pérez - Desarrollador Web Junior

@@ -1,0 +1,63 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 2rem;
+    height: 100vh;
+    background: rgb(181, 205, 221);
+
+    .testForm {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+    }
+
+    .api-response {
+        background-color: antiquewhite;
+        padding: 10px;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 600px;
+        overflow-x: auto;
+    }
+}
+
+.lang-buttons {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+    button {
+        cursor: pointer;
+    }
+}
+
+
+.description {
+    position: relative;
+    display: inline-block;
+
+    button {
+        position: absolute;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .wrapper {
+        padding: 1rem;
+    }
+
+    .testForm {
+        width: 95%;
+    }
+
+}

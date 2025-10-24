@@ -1,0 +1,56 @@
+<div class="wrapper">
+
+    <form class="testForm" (ngSubmit)="ComponentRequest(form)" #form="ngForm" novalidate>
+        <h2 style="text-align: center;">{{'form' | transloco }}</h2>
+
+        <!-- Campo de Name -->
+        <div>
+            <label for="name">{{ 'name' | transloco }}: </label>
+            <input type="text" name="name" id="name" [(ngModel)]="name" #nameInput="ngModel" required />
+            <!-- En caso de estar vacío -->
+            <div *ngIf="nameInput.invalid && formSubmitted">
+                <small style="color:red;">{{ 'name-mandatory' | transloco }}</small>
+            </div>
+        </div>
+        <br />
+
+        <!-- Campo de Description -->
+        <div class="description">
+            <label for="description">{{ 'description' | transloco }}:</label>
+            <input [type]="showDescription ? 'text' : 'password'" id="description" name="description"
+                [(ngModel)]="description" #descInput="ngModel" required />
+
+            <!--- Hacemos uso de los iconos gratuitos de font awesome para hacer los iconos -->
+            <button type="button" (click)="showDescription = !showDescription">
+                <i *ngIf="showDescription" class="fa-solid fa-eye-slash"></i>
+                <i *ngIf="!showDescription" class="fa-solid fa-eye"></i>
+            </button>
+
+            <!-- En caso de estar vacío -->
+            <div *ngIf="descInput.invalid && formSubmitted">
+                <small style="color:red;">{{ 'description-mandatory' | transloco }}.</small>
+            </div>
+        </div>
+
+        <br />
+
+        <!-- Botón Enviar -->
+        <button type="submit">{{ 'send' | transloco }}</button>
+
+    </form>
+
+    <!--- Texto pre formateado para mostrar la respuesta del JSON tal cual llega del servidor-->
+    <div class="api-response" *ngIf="apiResponse">
+        <h3>{{ 'api-response' | transloco }}</h3>
+        <pre>{{ apiResponse | json }}</pre>
+    </div>
+
+
+
+</div>
+
+<!-- Botones de Transloco -->
+<div class="lang-buttons">
+    <button type="button" (click)="switchLang('es')">ES</button>
+    <button type="button" (click)="switchLang('en')">EN</button>
+</div>
