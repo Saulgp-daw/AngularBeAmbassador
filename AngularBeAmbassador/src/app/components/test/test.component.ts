@@ -20,9 +20,10 @@ export class TestComponent {
   name: string = '';
   description: string = '';
   formSubmitted: boolean = false;
+  showDescription: boolean = false;
   apiResponse: any;
 
-  constructor(private testService: TestService) {}
+  constructor(private testService: TestService, private snackBar: MatSnackBar) { }
 
   ComponentRequest(form: any) {
     this.formSubmitted = true;
@@ -37,8 +38,10 @@ export class TestComponent {
       //Enviamos el objeto JSON al servicio
       this.testService.ServiceRequest(jsonData).subscribe({
         next: (result) => {
-           console.log('Resultado:', result);
-           this.apiResponse = result;
+          console.log('Resultado:', result);
+          this.apiResponse = result;
+          // Enviamos la información al snackbar
+          this.showSnackBar('Tu formulario ha sido enviado con éxito');
 
         }, error: (err) => {
           console.error('Error API:', err);
@@ -46,10 +49,19 @@ export class TestComponent {
         }
       });
 
-      console.log(`Formulario enviado correctamente:\nNombre: ${this.name}\nDescripción: ${this.description}`);
       this.formSubmitted = false;
-      form.resetForm();  
+      form.resetForm();
+    } else {
+      this.showSnackBar('Por favor, completa todos los campos');
     }
   }
 
+  // Método para mostrar el snackbar y sus ajustes
+  private showSnackBar(message: string) {
+    this.snackBar.open(message, 'Cerrar', {
+      duration: 3000,
+      horizontalPosition: 'right', 
+      verticalPosition: 'top'
+    });
+  }
 }

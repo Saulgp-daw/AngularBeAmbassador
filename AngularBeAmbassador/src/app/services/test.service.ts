@@ -26,7 +26,7 @@ export class TestService {
       'Content-Type': 'application/json'
     });
 
-    //Ahora enviamos la petición a la API
+    //Ahora enviamos la petición a la API con los headers de antes incluídos para el parámetro de options de http.post
     return this.http.post(this.apiUrl, data, { headers });
   }
 }
